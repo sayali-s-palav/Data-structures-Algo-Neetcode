@@ -18,14 +18,16 @@ from collections import defaultdict
 
 def group_anagrams(list_arr: list[str]) -> list[list[str]]:
     hashMap = defaultdict(list)
+
     for word in list_arr:
-        count_list = [0] * 26
-        for char in word:
-            count_list[ord(char) - ord('a')] += 1
-            # print(f"char : {char} : {count_list}")
-        key = tuple(count_list)                 # because key needs to be immutable hence we converted it into a tuple
-        hashMap[key].append(word)
-        print(hashMap)
+        key = [0] * 26
+
+        for char in word:          #chars/alphabets
+            key[ord(char) - ord("a")] += 1
+            # print(word,key)
+
+        hashMap[tuple(key)].append(word)
+        # print(hashMap)
 
     return hashMap.values()
 

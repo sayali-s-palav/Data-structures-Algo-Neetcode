@@ -20,7 +20,7 @@ def top_k_freq_elems(nums: list[int], k: int) -> list[int]:
 
     print(hashMap)
 
-    for value, count in hashMap.items():
+    for value, count in hashMap.items():        # key, value
         freq[count].append(value)
     print(freq)            
 
